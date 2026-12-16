@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package order.v1;
+
+option go_package = "github.com/kaykyfreitas/goexpert-clean-architecture/internal/infra/grpc/pb";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order);
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse);
+}
+
+message CreateOrderRequest {
+  double price = 1;
+  double tax = 2;
+}
+
+message ListOrdersRequest {}
+
+message Order {
+  string id = 1;
+  double price = 2;
+  double tax = 3;
+  double final_price = 4;
+}
+
+message ListOrdersResponse {
+  repeated Order orders = 1;
+}

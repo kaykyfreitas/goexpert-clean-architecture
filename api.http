@@ -1,0 +1,11 @@
+### Criar uma order
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "price": 10.5,
+  "tax": 1.5
+}
+
+### Listar orders
+GET http://localhost:8000/order

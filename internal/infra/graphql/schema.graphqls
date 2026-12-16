@@ -1,0 +1,14 @@
+type Order {
+  id: String!
+  price: Float!
+  tax: Float!
+  finalPrice: Float!
+}
+
+type Query {
+  ListOrders: [Order!]!
+}
+
+type Mutation {
+  createOrder(price: Float!, tax: Float!): Order!
+}
